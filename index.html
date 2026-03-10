@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Павел Мастер | Сантехник, Электрик, Ремонт</title>
+    <!-- Подключение шрифта Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Подключение иконок FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Базовые настройки и переменные --- */
+        :root {
+            --bg-color: #121212;
+            --section-bg: #1e1e1e;
+            --text-color: #f8f9fa;
+            --text-muted: #b0b0b0;
+            --primary-yellow: #FFC107;
+            --secondary-red: #E63946;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Навигация (Sticky) --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--secondary-red);
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-yellow);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-yellow);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-yellow);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Главный экран (Hero) --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1581092926214-ee8f67440ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin-top: 60px;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-yellow);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-yellow);
+            color: #000;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: var(--secondary-red);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        /* --- Общие стили секций --- */
+        section {
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--text-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-red);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Обо мне (История) --- */
+        #about {
+            background-color: var(--section-bg);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-yellow);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            border-left: 3px solid var(--secondary-red);
+            padding-left: 15px;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        /* --- Услуги --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--section-bg);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary-yellow);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            background-color: #252525;
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary-red);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover i {
+            color: var(--primary-yellow);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Контакты --- */
+        #contact {
+            background-color: var(--section-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .contact-box {
+            padding: 40px 20px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.1);
+        }
+
+        .contact-box i {
+            font-size: 2.5rem;
+            color: var(--primary-yellow);
+            margin-bottom: 15px;
+        }
+
+        .contact-box h3 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- Футер --- */
+        footer {
+            background-color: #0a0a0a;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid #333;
+        }
+
+        /* --- Адаптивность (Mobile) --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">Павел<span>Мастер</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Сломалось? <span>Починю!</span></h1>
+            <p>Профессиональный сантехник, электрик и мастер на все руки. Оперативный выезд на дом, гарантия качества и честные цены.</p>
+            <a href="#contact" class="cta-button">Вызвать мастера</a>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Моя история</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Работаю руками и головой</h3>
+                    <p>Привет! Меня зовут Павел. Более 17 лет я помогаю людям решать бытовые проблемы — от протекающего крана до полной замены электропроводки. Моя философия проста: делать работу так, как сделал бы для себя.</p>
+                    <p>Я начинал как подмастерье в ремонтной бригаде, где научился ответственности и вниманию к деталям. Сегодня я частный мастер, который ценит время своих клиентов. Приезжаю вовремя, работаю чисто, не навязываю лишних услуг.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>10+</h4>
+                            <p>Лет опыта</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>2000+</h4>
+                            <p>Довольных клиентов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Фирменные услуги</h2>
+            <div class="services-grid">
+                <!-- Услуга 1 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-faucet-drip"></i>
+                    <h3>Устранение протечек и засоров</h3>
+                    <p>Быстро найду и устраню течь, прочищу трубы любой сложности. Установка сифонов, ремонт сливных бачков.</p>
+                </div>
+                <!-- Услуга 2 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-plug"></i>
+                    <h3>Электромонтаж</h3>
+                    <p>Установка и замена розеток, выключателей, люстр. Поиск и устранение короткого замыкания в сети.</p>
+                </div>
+                <!-- Услуга 3 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-sink"></i>
+                    <h3>Замена сантехники</h3>
+                    <p>Профессиональный монтаж смесителей, раковин, унитазов, ванн и душевых кабин "под ключ".</p>
+                </div>
+                <!-- Услуга 4 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-washing-machine"></i> <!-- Замена иконки на доступную в FA free -->
+                    <i class="fa-solid fa-plug-circle-bolt"></i>
+                    <h3>Подключение техники</h3>
+                    <p>Правильная установка стиральных и посудомоечных машин, электроплит, водонагревателей с гарантией.</p>
+                </div>
+                <!-- Услуга 5 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-hammer"></i>
+                    <h3>Сборка и ремонт мебели</h3>
+                    <p>Аккуратная сборка шкафов, кухонь, кроватей. Ремонт петель, замена фурнитуры и направляющих.</p>
+                </div>
+                <!-- Услуга 6 -->
+                <div class="service-card">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h3>Мелкий бытовой ремонт</h3>
+                    <p>Повесить карниз, телевизор, полку, зеркало. Навеска картин и любые задачи «мужчины на час».</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь со мной</h2>
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>Телефон</h3>
+                    <p>+7 (778) 233-03-70</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">WhatsApp / Telegram</p>
+                </div>
+                <div class="contact-box">
+                    <i class="fa-regular fa-clock"></i>
+                    <h3>Часы работы</h3>
+                    <p>Пн - Вс: 08:00 - 22:00</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Возможен экстренный вызов</p>
+                </div>
+                <div class="contact-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Выезд</h3>
+                    <p>г. Ваш Город и пригород</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Бесплатный выезд при заказе ремонта</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2023 Павел Мастер. Все права защищены. Надежный ремонт в вашем доме.</p>
+    </footer>
+
+</body>
+</html>
